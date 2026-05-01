@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stuttgart Job Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --black:#1C1C1A;--gold:#C4920A;--gold-light:#EDD07A;
+      --parchment:#F7F3E8;--parchment-dark:#EDE8DF;
+      --blue:#1B4B72;--blue-mid:#2D6FA3;--blue-tint:#E8F2FC;
+      --charcoal:#3D3830;--warm-gray:#6B6358;--muted:#9C9488;
+      --success:#4A7C59;--success-tint:#E6F3EC;
+      --warning-tint:#FEF5DC;--error:#A32D2D;--error-tint:#FCEBEB;
+      --ff:'IBM Plex Sans',system-ui,sans-serif;
+    }
+    html,body{height:100%}
+    body{
+      background:var(--parchment);
+      font-family:var(--ff);
+      color:var(--black);
+      font-size:15px;
+      line-height:1.6;
+      max-width:420px;
+      margin:0 auto;
+    }
+
+    /* HEADER */
+    .header{background:var(--black);overflow:hidden}
+    .header-inner{padding:20px 20px 0}
+    .logo-row{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+    .logo-shield{width:32px;height:38px;flex-shrink:0}
+    .logo-shield svg{width:100%;height:100%}
+    .logo-text{color:var(--parchment);font-size:13px;line-height:1.35;font-weight:500}
+    .logo-text span{display:block;color:var(--gold);font-size:11px;font-weight:400;letter-spacing:.04em;margin-top:2px}
+    .lang-toggle{margin-left:auto;display:flex;border:1px solid rgba(247,243,232,.2);border-radius:6px;overflow:hidden}
+    .lang-btn{background:transparent;color:rgba(247,243,232,.55);border:none;padding:5px 11px;font-size:12px;font-family:var(--ff);cursor:pointer;font-weight:500;transition:all .2s}
+    .lang-btn.active{background:var(--gold);color:var(--black)}
+    .hero-text{padding-bottom:24px}
+    .hero-label{font-size:11px;color:var(--gold);letter-spacing:.08em;font-weight:500;text-transform:uppercase;margin-bottom:6px}
+    .hero-h1{font-size:26px;font-weight:500;color:var(--parchment);line-height:1.2;margin-bottom:8px}
+    .hero-sub{font-size:14px;color:rgba(247,243,232,.65);line-height:1.5;margin-bottom:20px}
+    .search-bar{display:flex;background:#fff;border-radius:8px;overflow:hidden;border:1.5px solid var(--parchment-dark)}
+    .search-input{flex:1;border:none;outline:none;padding:11px 14px;font-size:14px;font-family:var(--ff);color:var(--black);background:transparent}
+    .search-btn{background:var(--gold);border:none;padding:0 16px;cursor:pointer;font-size:14px;font-family:var(--ff);font-weight:500;color:var(--black);white-space:nowrap}
+    .gold-bar{height:3px;background:linear-gradient(90deg,var(--gold) 0%,var(--gold-light) 50%,var(--gold) 100%)}
+
+    /* STATS */
+    .stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--parchment-dark);border-bottom:1px solid var(--parchment-dark)}
+    .stat-cell{background:var(--parchment);padding:14px 10px;text-align:center}
+    .stat-num{font-size:20px;font-weight:500;color:var(--black);line-height:1}
+    .stat-num span{font-size:13px;color:var(--gold);font-weight:500}
+    .stat-label{font-size:11px;color:var(--warm-gray);margin-top:3px;line-height:1.3}
+
+    /* SERVICES */
+    .section{padding:20px 16px 0}
+    .section-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px}
+    .section-title{font-size:13px;font-weight:500;color:var(--warm-gray);letter-spacing:.05em;text-transform:uppercase}
+    .section-link{font-size:13px;color:var(--blue);text-decoration:none;font-weight:500}
+    .services-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+    .service-card{background:#fff;border-radius:12px;border:.5px solid var(--parchment-dark);padding:16px;cursor:pointer;transition:border-color .2s,box-shadow .15s;display:flex;flex-direction:column;gap:10px}
+    .service-card:hover{border-color:var(--blue);box-shadow:0 2px 8px rgba(27,75,114,.1)}
+    .service-card:active{transform:scale(.98)}
+    .service-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center}
+    .service-icon svg{width:18px;height:18px}
+    .icon-blue{background:var(--blue-tint)}
+    .icon-green{background:var(--success-tint)}
+    .icon-gold{background:var(--warning-tint)}
+    .icon-err{background:var(--error-tint)}
+    .service-name{font-size:14px;font-weight:500;color:var(--black);line-height:1.3}
+    .service-desc{font-size:12px;color:var(--warm-gray);line-height:1.45}
+    .service-badge{display:inline-flex;align-items:center;font-size:11px;font-weight:500;padding:3px 8px;border-radius:4px;margin-top:auto;width:fit-content}
+    .badge-blue{background:var(--blue-tint);color:var(--blue)}
+    .badge-green{background:var(--success-tint);color:var(--success)}
+    .badge-gold{background:var(--warning-tint);color:#7A5500}
+    .badge-red{background:var(--error-tint);color:var(--error)}
+
+    /* QUICK ACTIONS */
+    .quick-row{display:flex;gap:8px;padding:0 16px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+    .quick-row::-webkit-scrollbar{display:none}
+    .quick-pill{display:flex;align-items:center;gap:6px;background:#fff;border:.5px solid var(--parchment-dark);border-radius:9999px;padding:8px 14px;font-size:13px;font-weight:500;color:var(--charcoal);white-space:nowrap;cursor:pointer;flex-shrink:0;transition:border-color .2s}
+    .quick-pill:hover{border-color:var(--blue);color:var(--blue)}
+    .quick-pill svg{width:14px;height:14px;opacity:.6}
+
+    /* APPOINTMENTS */
+    .appt-list{display:flex;flex-direction:column;gap:8px}
+    .appt-card{background:#fff;border-radius:10px;border:.5px solid var(--parchment-dark);padding:14px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:border-color .2s}
+    .appt-card:hover{border-color:var(--blue)}
+    .appt-date-box{background:var(--black);border-radius:8px;padding:8px 10px;text-align:center;flex-shrink:0;min-width:44px}
+    .appt-day{font-size:18px;font-weight:500;color:var(--parchment);line-height:1}
+    .appt-month{font-size:10px;color:var(--gold);letter-spacing:.05em;font-weight:500;text-transform:uppercase;margin-top:1px}
+    .appt-info{flex:1}
+    .appt-title{font-size:14px;font-weight:500;color:var(--black);margin-bottom:2px}
+    .appt-meta{font-size:12px;color:var(--warm-gray)}
+    .appt-status{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+    .dot-green{background:var(--success)}
+    .dot-gold{background:var(--gold)}
+
+    /* NOTICE */
+    .notice{margin:20px 16px;background:#fff;border-radius:12px;border:.5px solid var(--parchment-dark);border-left:3px solid var(--gold);padding:14px 16px}
+    .notice-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+    .notice-icon{width:18px;height:18px;flex-shrink:0}
+    .notice-title{font-size:13px;font-weight:500;color:var(--black)}
+    .notice-body{font-size:13px;color:var(--charcoal);line-height:1.55}
+    .notice-link{color:var(--blue);text-decoration:none;font-weight:500}
+
+    /* FOOTER */
+    .footer{margin-top:24px;background:var(--black);padding:20px 16px 32px}
+    .footer-logo{color:var(--gold);font-size:13px;font-weight:500;margin-bottom:12px}
+    .footer-links{display:flex;flex-wrap:wrap;gap:8px 16px}
+    .footer-links a{color:rgba(247,243,232,.55);font-size:12px;text-decoration:none}
+    .footer-links a:hover{color:var(--parchment)}
+    .footer-note{font-size:11px;color:rgba(247,243,232,.3);margin-top:14px}
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="logo-row">
+      <div class="logo-shield">
+        <svg viewBox="0 0 32 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16 1L30 7V20C30 29 16 37 16 37C16 37 2 29 2 20V7L16 1Z" fill="#C4920A" stroke="#EDD07A" stroke-width=".8"/>
+          <path d="M16 4L27 9V20C27 27.5 16 34 16 34C16 34 5 27.5 5 20V9L16 4Z" fill="#1C1C1A"/>
+          <rect x="13" y="11" width="6" height="14" rx="1" fill="#C4920A"/>
+          <rect x="9" y="17" width="14" height="4" rx="1" fill="#C4920A"/>
+        </svg>
+      </div>
+      <div class="logo-text">Stuttgart Job Center<span>Stadtbezirk Stuttgart · Official Service</span></div>
+      <div class="lang-toggle">
+        <button class="lang-btn active" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" onclick="setLang('de')">DE</button>
+      </div>
+    </div>
+    <div class="hero-text">
+      <div class="hero-label" id="hero-label">Employment Services</div>
+      <div class="hero-h1" id="hero-h1">Your path to<br>employment in Stuttgart</div>
+      <div class="hero-sub" id="hero-sub">Support, benefits, and career guidance — all in one place.</div>
+      <div class="search-bar">
+        <input class="search-input" id="search-input" type="text" placeholder="Search services, benefits…">
+        <button class="search-btn" id="search-btn">Search</button>
+      </div>
+    </div>
+  </div>
+  <div class="gold-bar"></div>
+</div>
+
+<div class="stats-row">
+  <div class="stat-cell">
+    <div class="stat-num">3.2<span>k</span></div>
+    <div class="stat-label" data-i18n="stat1">Open positions today</div>
+  </div>
+  <div class="stat-cell">
+    <div class="stat-num">94<span>%</span></div>
+    <div class="stat-label" data-i18n="stat2">Application success rate</div>
+  </div>
+  <div class="stat-cell">
+    <div class="stat-num">48<span>h</span></div>
+    <div class="stat-label" data-i18n="stat3">Avg. response time</div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-head">
+    <span class="section-title" data-i18n="services-title">Our services</span>
+    <a href="#" class="section-link" data-i18n="view-all">View all →</a>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon icon-blue">
+        <svg viewBox="0 0 18 18" fill="none"><rect x="2" y="4" width="14" height="11" rx="2" stroke="#1B4B72" stroke-width="1.4"/><path d="M6 4V3a3 3 0 016 0v1" stroke="#1B4B72" stroke-width="1.4"/><circle cx="9" cy="10" r="1.5" fill="#1B4B72"/></svg>
+      </div>
+      <div>
+        <div class="service-name" data-i18n="s1-name">Job Matching</div>
+        <div class="service-desc" data-i18n="s1-desc">Personalised vacancies matched to your profile.</div>
+      </div>
+      <span class="service-badge badge-blue" data-i18n="s1-badge">3,200+ jobs</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon icon-green">
+        <svg viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7" stroke="#4A7C59" stroke-width="1.4"/><path d="M6 9l2 2 4-4" stroke="#4A7C59" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </div>
+      <div>
+        <div class="service-name" data-i18n="s2-name">Unemployment Benefits</div>
+        <div class="service-desc" data-i18n="s2-desc">Apply for ALG I or ALG II assistance.</div>
+      </div>
+      <span class="service-badge badge-green" data-i18n="s2-badge">Check eligibility</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon icon-gold">
+        <svg viewBox="0 0 18 18" fill="none"><path d="M9 2l1.8 5.4h5.7l-4.6 3.4 1.7 5.4L9 13l-4.6 3.2 1.7-5.4L1.5 7.4h5.7z" stroke="#C4920A" stroke-width="1.3" stroke-linejoin="round"/></svg>
+      </div>
+      <div>
+        <div class="service-name" data-i18n="s3-name">Skills & Training</div>
+        <div class="service-desc" data-i18n="s3-desc">Funded courses, certifications, retraining.</div>
+      </div>
+      <span class="service-badge badge-gold" data-i18n="s3-badge">120 courses</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon icon-err">
+        <svg viewBox="0 0 18 18" fill="none"><path d="M9 3L2 15h14L9 3z" stroke="#A32D2D" stroke-width="1.4" stroke-linejoin="round"/><path d="M9 8v3.5M9 13.5v.5" stroke="#A32D2D" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </div>
+      <div>
+        <div class="service-name" data-i18n="s4-name">Urgent Assistance</div>
+        <div class="service-desc" data-i18n="s4-desc">Emergency support and crisis counselling.</div>
+      </div>
+      <span class="service-badge badge-red" data-i18n="s4-badge">Same-day support</span>
+    </div>
+  </div>
+</div>
+
+<div class="section" style="margin-top:20px">
+  <div class="section-head">
+    <span class="section-title" data-i18n="quick-title">Quick actions</span>
+  </div>
+  <div class="quick-row">
+    <div class="quick-pill"><svg viewBox="0 0 14 14" fill="none"><rect x="1" y="2" width="12" height="10" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M4 6h6M4 9h4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg><span data-i18n="qa1">Upload CV</span></div>
+    <div class="quick-pill"><svg viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.2"/><path d="M7 4.5V7l1.5 1.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg><span data-i18n="qa2">Book appointment</span></div>
+    <div class="quick-pill"><svg viewBox="0 0 14 14" fill="none"><path d="M2 11l3-3 2 2 5-6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="qa3">Track application</span></div>
+    <div class="quick-pill"><svg viewBox="0 0 14 14" fill="none"><circle cx="5" cy="4" r="2.5" stroke="currentColor" stroke-width="1.2"/><path d="M1 12c0-2.2 1.8-4 4-4s4 1.8 4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M10 6l1.5 1.5L13 6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg><span data-i18n="qa4">Refer a friend</span></div>
+  </div>
+</div>
+
+<div class="section" style="margin-top:20px">
+  <div class="section-head">
+    <span class="section-title" data-i18n="appt-title">Upcoming appointments</span>
+    <a href="#" class="section-link" data-i18n="manage">Manage →</a>
+  </div>
+  <div class="appt-list">
+    <div class="appt-card">
+      <div class="appt-date-box"><div class="appt-day">12</div><div class="appt-month">May</div></div>
+      <div class="appt-info">
+        <div class="appt-title" data-i18n="a1-title">Career Counselling Session</div>
+        <div class="appt-meta">10:30 · Room 204 · Dr. Müller</div>
+      </div>
+      <div class="appt-status dot-green"></div>
+    </div>
+    <div class="appt-card">
+      <div class="appt-date-box"><div class="appt-day">19</div><div class="appt-month">May</div></div>
+      <div class="appt-info">
+        <div class="appt-title" data-i18n="a2-title">Benefits Review</div>
+        <div class="appt-meta">14:00 · Room 108 · Ms. Hoffmann</div>
+      </div>
+      <div class="appt-status dot-gold"></div>
+    </div>
+  </div>
+</div>
+
+<div class="notice">
+  <div class="notice-head">
+    <svg class="notice-icon" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7" stroke="#C4920A" stroke-width="1.4"/><path d="M9 5.5v4M9 11.5v1" stroke="#C4920A" stroke-width="1.4" stroke-linecap="round"/></svg>
+    <span class="notice-title" data-i18n="notice-title">New: Digital application portal</span>
+  </div>
+  <div class="notice-body" data-i18n="notice-body">Submit all documents online — no paper forms needed. <a href="#" class="notice-link">Get started →</a></div>
+</div>
+
+<div class="footer">
+  <div class="footer-logo">Stuttgart Job Center</div>
+  <div class="footer-links">
+    <a href="#" data-i18n="f1">Privacy Policy</a>
+    <a href="#" data-i18n="f2">Accessibility</a>
+    <a href="#" data-i18n="f3">Sitemap</a>
+    <a href="#" data-i18n="f4">Contact</a>
+    <a href="#" data-i18n="f5">Imprint</a>
+  </div>
+  <div class="footer-note" data-i18n="footer-note">© 2025 Landeshauptstadt Stuttgart · All rights reserved</div>
+</div>
+
+<script>
+const i18n = {
+  en: {
+    'hero-label':'Employment Services','hero-h1':'Your path to<br>employment in Stuttgart',
+    'hero-sub':'Support, benefits, and career guidance — all in one place.',
+    'search-input':'Search services, benefits…','search-btn':'Search',
+    'stat1':'Open positions today','stat2':'Application success rate','stat3':'Avg. response time',
+    'services-title':'Our services','view-all':'View all →',
+    's1-name':'Job Matching','s1-desc':'Personalised vacancies matched to your profile.','s1-badge':'3,200+ jobs',
+    's2-name':'Unemployment Benefits','s2-desc':'Apply for ALG I or ALG II assistance.','s2-badge':'Check eligibility',
+    's3-name':'Skills & Training','s3-desc':'Funded courses, certifications, retraining.','s3-badge':'120 courses',
+    's4-name':'Urgent Assistance','s4-desc':'Emergency support and crisis counselling.','s4-badge':'Same-day support',
+    'quick-title':'Quick actions','qa1':'Upload CV','qa2':'Book appointment','qa3':'Track application','qa4':'Refer a friend',
+    'appt-title':'Upcoming appointments','manage':'Manage →',
+    'a1-title':'Career Counselling Session','a2-title':'Benefits Review',
+    'notice-title':'New: Digital application portal',
+    'notice-body':'Submit all documents online — no paper forms needed. <a href="#" class="notice-link">Get started →</a>',
+    'f1':'Privacy Policy','f2':'Accessibility','f3':'Sitemap','f4':'Contact','f5':'Imprint',
+    'footer-note':'© 2025 Landeshauptstadt Stuttgart · All rights reserved'
+  },
+  de: {
+    'hero-label':'Beschäftigungsservices','hero-h1':'Ihr Weg zur Arbeit<br>in Stuttgart',
+    'hero-sub':'Unterstützung, Leistungen und Berufsberatung — alles an einem Ort.',
+    'search-input':'Services, Leistungen suchen…','search-btn':'Suchen',
+    'stat1':'Offene Stellen heute','stat2':'Vermittlungsquote','stat3':'Ø Reaktionszeit',
+    'services-title':'Unsere Leistungen','view-all':'Alle anzeigen →',
+    's1-name':'Stellenvermittlung','s1-desc':'Passende Stellen für Ihr Profil.','s1-badge':'3.200+ Stellen',
+    's2-name':'Arbeitslosengeld','s2-desc':'ALG I oder ALG II beantragen.','s2-badge':'Berechtigung prüfen',
+    's3-name':'Weiterbildung','s3-desc':'Geförderte Kurse und Umschulungen.','s3-badge':'120 Kurse',
+    's4-name':'Soforthilfe','s4-desc':'Notfallunterstützung und Krisenberatung.','s4-badge':'Sofort verfügbar',
+    'quick-title':'Schnellzugriff','qa1':'Lebenslauf hochladen','qa2':'Termin buchen','qa3':'Antrag verfolgen','qa4':'Weiterempfehlen',
+    'appt-title':'Bevorstehende Termine','manage':'Verwalten →',
+    'a1-title':'Berufsberatungsgespräch','a2-title':'Leistungsüberprüfung',
+    'notice-title':'Neu: Digitales Antragsportal',
+    'notice-body':'Alle Unterlagen online einreichen — kein Papierkram mehr. <a href="#" class="notice-link">Jetzt starten →</a>',
+    'f1':'Datenschutz','f2':'Barrierefreiheit','f3':'Sitemap','f4':'Kontakt','f5':'Impressum',
+    'footer-note':'© 2025 Landeshauptstadt Stuttgart · Alle Rechte vorbehalten'
+  }
+};
+
+function setLang(lang) {
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.textContent === lang.toUpperCase()));
+  const t = i18n[lang];
+  document.getElementById('hero-label').textContent = t['hero-label'];
+  document.getElementById('hero-h1').innerHTML = t['hero-h1'];
+  document.getElementById('hero-sub').textContent = t['hero-sub'];
+  document.getElementById('search-input').placeholder = t['search-input'];
+  document.getElementById('search-btn').textContent = t['search-btn'];
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (t[key] !== undefined) el.innerHTML = t[key];
+  });
+}
+</script>
+</body>
+</html>
